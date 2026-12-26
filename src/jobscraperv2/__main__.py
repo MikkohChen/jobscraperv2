@@ -40,7 +40,7 @@ async def main(cfg_data:List[str]):
             await site.scrape(browser)
             await browser.close()
         except Exception as e:
-            Terminal.display_website_error(site.get_url(), e.message)
+            Terminal.display_website_error(site.get_url(), str(e))
             if browser is not None:
                 await browser.close()
     await playwright.stop()
@@ -61,9 +61,9 @@ def execute():
                                                    cfg_data["engine"], cfg_data["output"])
                 asyncio.run(main(cfg_data))
             except Exception as e:
-                Terminal.display_parse_error(sys.argv[1], e.message)
+                Terminal.display_parse_error(sys.argv[1], str(e))
         else:
-            Terminal.display_configuration_not_found_error(sys.argv[1], e.message)
+            Terminal.display_configuration_not_found_error(sys.argv[1], "File does not exist.")
              
     
 if __name__ == '__main__':
